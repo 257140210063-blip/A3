@@ -1,0 +1,11 @@
+bool BepNong::phuTrach(const Mon& mon) const {
+    return mon.phuTrach() == "BepNong";
+}
+
+bool BepLanh::phuTrach(const Mon& mon) const {
+    return mon.phuTrach() == "BepLanh";
+}
+
+bool QuayBar::phuTrach(const Mon& mon) const {
+    return mon.phuTrach() == "QuayBar";
+}

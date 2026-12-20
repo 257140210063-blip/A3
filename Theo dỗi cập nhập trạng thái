@@ -1,0 +1,100 @@
+class DonGoi {
+private:
+    vector<const Mon*> danhSachMon;
+    vector<TramBep*> danhSachTram;
+
+public:
+    void themMon(const Mon* mon);
+
+    void dangKy(TramBep* tram);
+
+    void huyDangKy(TramBep* tram);
+
+    void thongBao();
+
+    const vector<const Mon*>& getDanhSachMon() const {
+        return danhSachMon;
+    }
+};
+
+// ===============================
+// 4. DANG KY VA THONG BAO
+// ===============================
+
+void DonGoi::dangKy(TramBep* tram) {
+    if (tram != nullptr &&
+        find(danhSachTram.begin(),
+             danhSachTram.end(), tram) == danhSachTram.end()) {
+        danhSachTram.push_back(tram);
+    }
+}
+
+void DonGoi::huyDangKy(TramBep* tram) {
+    danhSachTram.erase(
+        remove(danhSachTram.begin(),
+               danhSachTram.end(), tram),
+        danhSachTram.end()
+    );
+}
+
+void DonGoi::thongBao() {
+    for (TramBep* tram : danhSachTram) {
+        if (tram != nullptr) {
+            tram->capNhat(*this);
+        }
+    }
+}
+
+void DonGoi::themMon(const Mon* mon) {
+    if (mon != nullptr) {
+        danhSachMon.push_back(mon);
+        thongBao();
+    }
+}
+
+// ===============================
+// 5. TRAM BEP NHAN THONG BAO
+// ===============================
+
+void TramBep::capNhat(const DonGoi& don) {
+    for (const Mon* mon : don.getDanhSachMon()) {
+        if (mon == nullptr) continue;
+
+        if (phuTrach(*mon)) {
+            if (find(hangDoi.begin(), hangDoi.end(), mon)
+                == hangDoi.end()) {
+                hangDoi.push_back(mon);
+                trangThai.push_back("Dang cho");
+            }
+        }
+    }
+}
+
+// ===============================
+// 6. CAP NHAT TRANG THAI MON
+// ===============================
+
+void TramBep::capNhatTrangThai(
+    int viTri, string trangThaiMoi) {
+
+    if (viTri < 0 || viTri >= (int)hangDoi.size()) {
+        cout << "Vi tri khong hop le!\n";
+        return;
+    }
+
+    if (trangThai[viTri] == "Hoan thanh") {
+        cout << "Mon da hoan thanh!\n";
+        return;
+    }
+
+    if (trangThaiMoi != "Dang cho" &&
+        trangThaiMoi != "Dang che bien" &&
+        trangThaiMoi != "Hoan thanh") {
+        cout << "Trang thai khong hop le!\n";
+        return;
+    }
+
+    trangThai[viTri] = trangThaiMoi;
+
+    cout << "Da cap nhat trang thai mon!\n";
+}

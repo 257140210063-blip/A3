@@ -1,0 +1,21 @@
+class TramBep {
+protected:
+    string tenTram;
+    vector<const Mon*> hangDoi;
+    vector<string> trangThai;
+
+public:
+    TramBep(string ten) {
+        tenTram = ten;
+    }
+
+    virtual bool phuTrach(const Mon& mon) const = 0;
+
+    virtual void capNhat(const DonGoi& don);
+
+    void xemHangDoi() const;
+
+    void capNhatTrangThai(int viTri, string trangThaiMoi);
+
+    virtual ~TramBep() {}
+};
