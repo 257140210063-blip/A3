@@ -1,0 +1,13 @@
+void TramBep::xemHangDoi() const {
+    cout << "\n===== " << tenTram << " =====\n";
+
+    if (hangDoi.empty()) {
+        cout << "Chua co mon nao!\n";
+        return;
+    }
+
+    for (int i = 0; i < (int)hangDoi.size(); i++) {
+        cout << i + 1
+             << ". Trang thai: " << trangThai[i] << endl;
+    }
+}
