@@ -3,8 +3,8 @@
 #include<iomanip>
 #include<algorithm>
 DonGoi::DonGoi(std::string maDon, int soBan)
-  :maDon(maDon),soBan(soban),phanTramKhuyenMai(0.0), DaThanhToan(false){}
-DonGoi::dangKy(Trambep*Tram){
+  :maDon(maDon),soBan(soBan),phanTramKhuyenMai(0.0), daThanhToan(false){}
+void DonGoi::dangKy(TramBep* tram){
 if(tram != nullptr){
   danhSachTramBep.push_back(tram);
 }
@@ -13,18 +13,19 @@ danhSachTramBep.erase(
     std::remove(danhSachTramBep.begin(), danhSachTramBep.end(), tram),
     danhSachTramBep.end()
 );
+}
 void DonGoi::thongBao() const{
-  for(TramBep* tram: DanhSachTramBep){
+  for(TramBep* tram: danhSachTramBep){
     if(tram != nullptr){
       tram->capNhat(*this);
       }
     }
-void DonGoi::themMon(std::shared_prt<Mon> mon){
+void DonGoi::themMon(std::shared_ptr<Mon> mon){
   if(daThanhToan){
 std::cout<<"Loi nghiep vu: Don da thanh toan, khong the them mon!\n";
     return;
   }
-  if(mon@= nullptr){
+  if(mon != nullptr){
     danhSachMon.push_back(mon);
     thongBao();
   }
@@ -102,4 +103,4 @@ std::cout << "--------------------------------------------------\n";
     std::cout << std::left << std::setw(35) << "TONG THANH TOAN:" 
               << std::right << std::setw(15) << tinhTongThanhToan() << " VND\n";
     std::cout << "==================================================\n";
-}
+  }
