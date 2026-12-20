@@ -8,6 +8,7 @@ void DonGoi::dangKy(TramBep* tram){
 if(tram != nullptr){
   danhSachTramBep.push_back(tram);
 }
+}
 void DonGoi::huyDangKy(TramBep* tram){
 danhSachTramBep.erase(
     std::remove(danhSachTramBep.begin(), danhSachTramBep.end(), tram),
@@ -20,6 +21,7 @@ void DonGoi::thongBao() const{
       tram->capNhat(*this);
       }
     }
+}
 void DonGoi::themMon(std::shared_ptr<Mon> mon){
   if(daThanhToan){
 std::cout<<"Loi nghiep vu: Don da thanh toan, khong the them mon!\n";

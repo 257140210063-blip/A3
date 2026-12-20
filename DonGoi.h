@@ -29,7 +29,7 @@ public:
   void xuatHoaDon() const;
 std::string getMaDon() const{return maDon;}
 int getSoBan() const {return soBan;}
-const std::vector<std::shared_ptr<Mon>>& getDanhSachMon() const{return danhSachMon;
+const std::vector<std::shared_ptr<Mon>>& getDanhSachMon() const {return danhSachMon;}
 bool isDaThanhToan() const {return daThanhToan;}
 };
 #endif
