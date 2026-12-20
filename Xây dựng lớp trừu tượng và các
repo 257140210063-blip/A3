@@ -1,0 +1,191 @@
+#include <iostream>
+#include <string>
+#include <sstream>
+#include <cstdlib>
+using namespace std;
+#define MAX 100
+int nhapSo(int min, int max);
+class Mon {
+protected:
+    string ten;
+    int gia;
+public:
+    Mon(string t, int g) : ten(t), gia(g) {}
+    virtual int thoiGianChuanBi() const = 0;
+    virtual string phuTrach() const = 0;
+    virtual void hienThi() const {
+        cout << ten
+             << " | Gia: " << gia << " VND"
+             << " | Thoi gian: " << thoiGianChuanBi() << " phut"
+             << " | Tram: " << phuTrach();
+    }
+    string getTen() const {
+        return ten;
+    }
+    int getGia() const {
+        return gia;
+    }
+    virtual ~Mon() {}
+};
+class MonAn : public Mon {
+protected:
+    int thoiGian;
+    string tram;
+public:
+    MonAn(string t, int g, int tg, string tr)
+        : Mon(t, g), thoiGian(tg), tram(tr) {}
+    int thoiGianChuanBi() const override {
+        return thoiGian;
+    }
+    string phuTrach() const override {
+        return tram;
+    }
+};
+class MonNuong : public MonAn {
+public:
+    MonNuong(string t, int g, int tg)
+        : MonAn(t, g, tg, "BepNong") {}
+};
+class MonNuongBBQ : public MonNuong {
+public:
+    MonNuongBBQ()
+        : MonNuong("BBQ", 150000, 25) {}
+};
+class MonLanh : public MonAn {
+public:
+    MonLanh()
+        : MonAn("Salad", 65000, 10, "BepLanh") {}
+};
+class DoUong : public Mon {
+public:
+    DoUong() : Mon("Nuoc cam", 35000) {}
+    int thoiGianChuanBi() const override {
+        return 5;
+    }
+    string phuTrach() const override {
+        return "QuayBar";
+    }
+};
+class MonFactory {
+public:
+    static Mon* taoMon(int chon) {
+        if (chon == 1) return new MonNuongBBQ();
+        if (chon == 2) return new MonLanh();
+        if (chon == 3) return new DoUong();
+        return NULL;
+    }
+    static void hienThiMenuMon() {
+        cout << "\n===== MENU MON =====\n";
+        cout << "1. BBQ - 150000 VND - 25 phut - BepNong\n";
+        cout << "2. Salad - 65000 VND - 10 phut - BepLanh\n";
+        cout << "3. Nuoc cam - 35000 VND - 5 phut - QuayBar\n";
+        cout << "0. Quay lai\n";
+    }
+};
+int nhapSo(int min, int max) {
+    string s;
+    int x;
+    while (true) {
+        if (!getline(cin, s)) {
+            cout << "\nKhong con du lieu nhap. Chuong trinh ket thuc.\n";
+            exit(0);
+        }
+        stringstream ss(s);
+        char kyTu;
+        if (!(ss >> x)) {
+            cout << "Khong duoc de trong hoac nhap chu! Nhap lai: ";
+            continue;
+        }
+        if (ss >> kyTu) {
+            cout << "Du lieu khong hop le! Nhap lai: ";
+            continue;
+        }
+        if (x < min || x > max) {
+            cout << "Nhap ngoai pham vi (" << min << "-" << max << ")! Nhap lai: ";
+            continue;
+        }
+        return x;
+    }
+}
+void xemDanhSachMon(Mon* ds[], int n) {
+    if (n == 0) {
+        cout << "Chua co mon nao trong danh sach!\n";
+        return;
+    }
+    cout << "\n===== DANH SACH MON DA TAO =====\n";
+    for (int i = 0; i < n; i++) {
+        cout << i + 1 << ". ";
+        ds[i]->hienThi();
+        cout << endl;
+    }
+}
+void locTheoTram(Mon* ds[], int n, string tram) {
+    cout << "\n--- CAC MON THUOC TRAM: " << tram << " ---\n";
+    bool co = false;
+    for (int i = 0; i < n; i++) {
+        if (ds[i]->phuTrach() == tram) {
+            cout << "- ";
+            ds[i]->hienThi();
+            cout << endl;
+            co = true;
+        }
+    }
+    if (!co) cout << "Khong co mon nao thuoc tram nay.\n";
+}
+int main() {
+    Mon* dsMon[MAX];
+    int n = 0;
+    dsMon[n++] = MonFactory::taoMon(1);
+    dsMon[n++] = MonFactory::taoMon(2);
+    dsMon[n++] = MonFactory::taoMon(3);
+    int chon;
+    do {
+        cout << "\n===== DEMO PHAN MY: HE THONG MON AN =====\n";
+        cout << "1. Xem tat ca mon (test da hinh)\n";
+        cout << "2. Tao them mon bang MonFactory\n";
+        cout << "3. Loc mon theo BepNong\n";
+        cout << "4. Loc mon theo BepLanh\n";
+        cout << "5. Loc mon theo QuayBar\n";
+        cout << "0. Thoat\n";
+        cout << "Nhap lua chon: ";
+        chon = nhapSo(0, 5);
+        switch (chon) {
+            case 1:
+                xemDanhSachMon(dsMon, n);
+                break;
+            case 2: {
+                if (n >= MAX) {
+                    cout << "Danh sach da day!\n";
+                    break;
+                }
+                MonFactory::hienThiMenuMon();
+                cout << "Chon mon muon tao: ";
+                int loai = nhapSo(0, 3);
+                if (loai != 0) {
+                    Mon* m = MonFactory::taoMon(loai);
+                    if (m != NULL) {
+                        dsMon[n++] = m;
+                        cout << "Da tao mon: " << m->getTen() << " thanh cong!\n";
+                    }
+                }
+                break;
+            }
+            case 3:
+                locTheoTram(dsMon, n, "BepNong");
+                break;
+            case 4:
+                locTheoTram(dsMon, n, "BepLanh");
+                break;
+            case 5:
+                locTheoTram(dsMon, n, "QuayBar");
+                break;
+            case 0:
+                cout << "Ket thuc chuong trinh!\n";
+                break;
+                }
+    } while (chon != 0);
+    for (int i = 0; i < n; i++) {
+        delete dsMon[i];
+    }
+    return 0;
+}
