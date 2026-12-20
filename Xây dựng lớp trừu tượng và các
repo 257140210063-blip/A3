@@ -182,6 +182,7 @@ int main() {
             case 0:
                 cout << "Ket thuc chuong trinh!\n";
                 break;
+                }
     } while (chon != 0);
     for (int i = 0; i < n; i++) {
         delete dsMon[i];
